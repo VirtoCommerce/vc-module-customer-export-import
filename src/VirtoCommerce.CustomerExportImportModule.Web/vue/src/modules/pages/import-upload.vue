@@ -136,9 +136,16 @@ async function upload(files: FileList) {
   if (!picked) return;
   // replacing a file that is being previewed closes the preview first (legacy deleteAndCloseBlades)
   if (file.value && previewOpen.value) {
-    if (!(await showConfirmation(t("CUSTOMER_EXPORT_IMPORT.UPLOAD.REPLACE_CONFIRMATION", { name: result.value?.name ?? "" })))) return;
-    await closeChildren();
+    await closeChildren(async () => {
+      if (!(await showConfirmation(t("CUSTOMER_EXPORT_IMPORT.UPLOAD.REPLACE_CONFIRMATION", { name: result.value?.name ?? "" })))) return;
+      await replace(picked);
+    });
+    return;
   }
+  await replace(picked);
+}
+
+async function replace(picked: File) {
   await busy(async () => {
     await dropFile();
     const limit = await maxSize;
@@ -156,10 +163,11 @@ async function upload(files: FileList) {
 }
 
 async function remove() {
-  if (!(await showConfirmation(t("CUSTOMER_EXPORT_IMPORT.UPLOAD.DELETE_CONFIRMATION")))) return;
-  await closeChildren();
-  await busy(dropFile);
-  result.value = undefined;
+  await closeChildren(async () => {
+    if (!(await showConfirmation(t("CUSTOMER_EXPORT_IMPORT.UPLOAD.DELETE_CONFIRMATION")))) return;
+    await busy(dropFile);
+    result.value = undefined;
+  });
 }
 
 function preview() {

@@ -1,6 +1,6 @@
 // The module's API (api/customer/export, api/customer/import) and the platform calls its blades need,
 // as small same-origin fetches (cookie auth, like the generated clients).
-import { usePopup } from "@vc-shell/framework";
+import { absoluteUrl, downloadFile, usePopup } from "@vc-shell/framework";
 import type { Ref } from "vue";
 import type { JobNotification } from "./composables/useJob";
 
@@ -89,13 +89,6 @@ export function useErrorPopup(loading?: Ref<boolean>) {
 }
 
 /** Opens a file of the asset store (relative or absolute url) in a download. */
-export function download(url: string) {
-  const link = document.createElement("a");
-  link.href = new URL(url, `${location.origin}/`).href;
-  link.download = "";
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-}
+export const download = (url: string) => downloadFile({ url: absoluteUrl(url), name: fileName(url) });
 
 export const fileName = (url?: string) => url?.split(/[\\/]/).pop() ?? "";

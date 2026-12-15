@@ -19,5 +19,6 @@
   <ItemGroup>
     <ProjectReference Include="..\..\src\VirtoCommerce.CustomerExportImportModule.Core\VirtoCommerce.CustomerExportImportModule.Core.csproj" />
     <ProjectReference Include="..\..\src\VirtoCommerce.CustomerExportImportModule.Data\VirtoCommerce.CustomerExportImportModule.Data.csproj" />
+    <ProjectReference Include="..\..\src\VirtoCommerce.CustomerExportImportModule.Web\VirtoCommerce.CustomerExportImportModule.Web.csproj" />
   </ItemGroup>
 </Project>

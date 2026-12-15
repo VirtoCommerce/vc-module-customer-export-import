@@ -30,8 +30,8 @@ namespace VirtoCommerce.CustomerExportImportModule.Web
             serviceCollection.AddTransient<ICustomerExportPagedDataSourceFactory, CustomerExportPagedDataSourceFactory>();
             serviceCollection.AddTransient<IExportWriterFactory, ExportWriterFactory>();
             serviceCollection.AddTransient<ICustomerDataExporter, CustomerDataExporter>();
-            serviceCollection.AddBackgroundJob<ExportJob>();
-            serviceCollection.AddBackgroundJob<ImportJob>();
+            serviceCollection.AddBackgroundJob<ExportJob>(triggerable: false);
+            serviceCollection.AddBackgroundJob<ImportJob>(triggerable: false);
 
             serviceCollection.AddTransient<IMemberSearchService, ExportImportMemberSearchService>();
             serviceCollection.AddSingleton<ICustomerImportPagedDataSourceFactory, CustomerImportPagedDataSourceFactory>();

@@ -18,8 +18,9 @@
   </ItemGroup>
   <ItemGroup>
     
+    <PackageReference Include="VirtoCommerce.Platform.Security" Version="3.1113.0" />
     <PackageReference Include="VirtoCommerce.AssetsModule.Data" Version="3.1011.0" />
     <PackageReference Include="VirtoCommerce.CustomerModule.Data" Version="3.1033.0" />
-    <PackageReference Include="VirtoCommerce.Platform.Data" Version="3.1107.0" />
+    <PackageReference Include="VirtoCommerce.Platform.Data" Version="3.1113.0" />
   </ItemGroup>
 </Project>
